@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Skin Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #3b3b58 0%, #1a1a2e 100%);
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: rgba(27, 27, 39, 0.9);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #64dd17;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #64dd17;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #64dd17;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #e0e0e0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #64dd17;
+            color: #1a1a2e;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #4caf12;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #64dd17;
+        }
+        
+        .skin-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .skin-card {
+            background-color: #2d2d42;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skin-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .skin-img {
+            width: 100%;
+            height: 200px;
+            background-color: #3c3c54;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .skin-img img {
+            max-width: 100%;
+            max-height: 180px;
+            image-rendering: pixelated;
+        }
+        
+        .skin-info {
+            padding: 1.5rem;
+        }
+        
+        .skin-info h3 {
+            margin-bottom: 0.5rem;
+            color: #64dd17;
+        }
+        
+        .skin-info p {
+            color: #b8b8cc;
+            margin-bottom: 1rem;
+        }
+        
+        .skin-editor {
+            background-color: #2d2d42;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 4rem;
+        }
+        
+        .editor-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .editor-preview {
+            flex: 1;
+            min-width: 300px;
+            background-color: #3c3c54;
+            padding: 2rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .editor-controls {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .color-picker {
+            margin-bottom: 2rem;
+        }
+        
+        .color-picker h3 {
+            margin-bottom: 1rem;
+            color: #64dd17;
+        }
+        
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .download-section {
+            text-align: center;
+            padding: 3rem;
+            background-color: #2d2d42;
+            border-radius: 12px;
+            margin-bottom: 4rem;
+        }
+        
+        .download-section h2 {
+            margin-bottom: 1.5rem;
+            color: #64dd17;
+        }
+        
+        .download-section p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #b8b8cc;
+        }
+        
+        footer {
+            background-color: #1a1a2e;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #64dd17;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-icons a {
+            color: #f0f0f0;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #64dd17;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .editor-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>Skin Studio</span>
+            </div>
+            <div class="nav-links">
+                <a href="#gallery">Skin Gallery</a>
+                <a href="#editor">Skin Editor</a>
+                <a href="#download">Download</a>
+                <a href="#about">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Create Your Unique Minecraft Skin</h1>
+            <p>Browse our collection of custom Minecraft skins or create your own with our easy-to-use editor. Express yourself in the blocky world!</p>
+            <a href="#editor" class="btn">Create Your Skin</a>
+        </section>
+
+        <section id="gallery">
+            <h2 class="section-title">Popular Skins</h2>
+            <div class="skin-gallery">
+                <div class="skin-card">
+                    <div class="skin-img">
+                        <img src="https://www.minecraftskins.com/uploads/skins/2021/05/15/creeper-184325.png" alt="Creeper Skin">
+                    </div>
+                    <div class="skin-info">
+                        <h3>Stealth Creeper</h3>
+                        <p>A classic creeper design with a modern twist. Perfect for surprising your friends!</p>
+                        <a href="#" class="btn">Download</a>
+                    </div>
+                </div>
+
+                <div class="skin-card">
+                    <div class="skin-img">
+                        <img src="https://www.minecraftskins.com/uploads/skins/2021/12/21/diamond-knight-188895.png" alt="Knight Skin">
+                    </div>
+                    <div class="skin-info">
+                        <h3>Diamond Knight</h3>
+                        <p>Shine bright with this fully armored diamond knight skin. Royalty in the blocky realm!</p>
+                        <a href="#" class="btn">Download</a>
+                    </div>
+                </div>
+
+                <div class="skin-card">
+                    <div class="skin-img">
+                        <img src="https://www.minecraftskins.com/uploads/skins/2022/03/08/cyberpunk-samurai-192800.png" alt="Cyberpunk Skin">
+                    </div>
+                    <div class="skin-info">
+                        <h3>Cyberpunk Samurai</h3>
+                        <p>Blend ancient warrior spirit with futuristic tech in this stunning cyberpunk design.</p>
+                        <a href="#" class="btn">Download</a>
+                    </div>
+                </div>
+
+                <div class="skin-card">
+                    <div class="skin-img">
+                        <img src="https://www.minecraftskins.com/uploads/skins/2021/08/11/stray-186238.png" alt="Stray Skin">
+                    </div>
+                    <div class="skin-info">
+                        <h3>Arctic Stray</h3>
+                        <p>Embrace the cold with this icy skeleton skin. Perfect for winter biomes!</p>
+                        <a href="#" class="btn">Download</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="editor" class="skin-editor">
+            <h2 class="section-title">Skin Editor</h2>
+            <div class="editor-container">
+                <div class="editor-preview">
+                    <img src="https://www.minecraftskins.com/uploads/skins/2021/05/15/steve-184324.png" alt="Skin Preview" id="skin-preview">
+                </div>
+                <div class="editor-controls">
+                    <div class="color-picker">
+                        <h3>Choose a Color</h3>
+                        <div class="color-options">
+                            <div class="color-option" style="background-color: #7f7f7f;" onclick="changeSkinColor('#7f7f7f')"></div>
+                            <div class="color-option" style="background-color: #ff0000;" onclick="changeSkinColor('#ff0000')"></div>
+                            <div class="color-option" style="background-color: #00ff00;" onclick="changeSkinColor('#00ff00')"></div>
+                            <div class="color-option" style="background-color: #0000ff;" onclick="changeSkinColor('#0000ff')"></div>
+                            <div class="color-option" style="background-color: #ffff00;" onclick="changeSkinColor('#ffff00')"></div>
+                            <div class="color-option" style="background-color: #ff00ff;" onclick="changeSkinColor('#ff00ff')"></div>
+                            <div class="color-option" style="background-color: #00ffff;" onclick="changeSkinColor('#00ffff')"></div>
+                            <div class="color-option" style="background-color: #ffffff;" onclick="changeSkinColor('#ffffff')"></div>
+                            <div class="color-option" style="background-color: #ff9500;" onclick="changeSkinColor('#ff9500')"></div>
+                            <div class="color-option" style="background-color: #5e4200;" onclick="changeSkinColor('#5e4200')"></div>
+                        </div>
+                    </div>
+                    <div class="color-picker">
+                        <h3>Skin Style</h3>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn" onclick="changeSkinStyle('slim')">Slim Arms</button>
+                            <button class="btn" onclick="changeSkinStyle('classic')">Classic Arms</button>
+                        </div>
+                    </div>
+                    <div class="color-picker">
+                        <h3>Save Your Skin</h3>
+                        <p>When you're happy with your design, download it to use in Minecraft!</p>
+                        <button class="btn" onclick="downloadSkin()">Download Skin</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="download" class="download-section">
+            <h2>Ready to Download?</h2>
+            <p>Download your custom skin and apply it in Minecraft to stand out from the crowd. Show off your unique style to other players!</p>
+            <button class="btn" onclick="downloadSkin()">Download Now</button>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-reddit"></i></a>
+            </div>
+            <p>&copy; 2023 Minecraft Skin Studio. This website is not affiliated with Mojang or Microsoft.</p>
+        </div>
+    </footer>
+
+    <script>
+        function changeSkinColor(color) {
+            // In a real implementation, this would modify the skin image
+            document.getElementById('skin-preview').style.filter = `hue-rotate(${getHueRotation(color)}deg)`;
+            document.getElementById('skin-preview').style.backgroundColor = color;
+        }
+        
+        function getHueRotation(color) {
+            // Simple mapping of color to hue rotation - in reality would need proper conversion
+            const colorMap = {
+                '#7f7f7f': 0,
+                '#ff0000': 0,
+                '#00ff00': 120,
+                '#0000ff': 240,
+                '#ffff00': 60,
+                '#ff00ff': 300,
+                '#00ffff': 180,
+                '#ffffff': 0,
+                '#ff9500': 30,
+                '#5e4200': 40
+            };
+            return colorMap[color] || 0;
+        }
+        
+        function changeSkinStyle(style) {
+            alert(`Skin style changed to ${style}. In a real implementation, this would modify the skin model.`);
+        }
+        
+        function downloadSkin() {
+            alert("In a real implementation, this would download your custom skin. For now, right-click on any skin image and select 'Save image as' to download.");
+        }
+    </script>
+</body>
+</html>
